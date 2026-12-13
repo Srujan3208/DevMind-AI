@@ -128,3 +128,10 @@ The notebooks are designed to be run sequentially. See [docs/training_plan.md](d
 ## Disclaimer
 
 DevMind AI is an experimental research and educational project. Generated debugging suggestions may be incorrect. Code should be reviewed and tested before use.
+
+
+## Portfolio
+
+Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/devmind-ai/
+
+Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
