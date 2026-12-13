@@ -135,3 +135,9 @@ DevMind AI is an experimental research and educational project. Generated debugg
 Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/devmind-ai/
 
 Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
+
+## Project page
+
+- **Portfolio overview:** https://srujan-portfolio-dun.vercel.app/projects/devmind-ai/
+
+There is no separately verified live application deployment listed for this repository yet. The portfolio page documents the project and its current research/development status.
