@@ -1,92 +1,49 @@
-# DevMind AI
+# DevMind AI — Developer Debugging Assistant Research
 
-**A research and learning project to build a domain-specialized AI software debugging assistant.**
+A research and learning project exploring a domain-specialized AI assistant for understanding software errors, explaining root causes and helping developers verify fixes.
 
-DevMind AI is designed to analyze programming errors, understand code and stack traces, identify likely root causes, explain fixes in beginner-friendly language, and help developers verify solutions.
+## Problem it addresses
 
-> **Project status:** Early development. The initial goal is to build a reproducible data collection and training pipeline, then train a small Transformer from random initialization as an educational baseline. A stronger domain-adapted model may be explored later.
+Debugging often involves interpreting unfamiliar errors, stack traces and configuration failures. DevMind AI aims to organize that information into explanations and practical troubleshooting steps.
 
-## Vision
+## Intended user workflow
 
-Users should be able to submit:
-- Error messages and stack traces
-- Source-code snippets or files
-- Screenshots of errors
-- Logs and configuration files
-- Descriptions of unexpected behavior
+1. Submit an error message, stack trace or code snippet.
+2. Identify the language, framework and error category.
+3. Analyze likely causes.
+4. Explain the issue in beginner-friendly language.
+5. Suggest a correction and verification steps.
 
-DevMind AI should return a structured analysis:
-1. Error identification and classification
-2. Likely root cause
-3. Explanation in understandable language
-4. Suggested correction
-5. Corrected code/configuration
-6. Verification steps or tests
-7. Prevention tips
+## Research roadmap
 
-## Planned capabilities
+- Dataset discovery, licensing review and preprocessing.
+- Deduplication and train/validation/test splits.
+- Tokenizer experiments.
+- Small Transformer / GPT-style baseline trained from random initialization.
+- Debugging-focused instruction experiments.
+- Held-out evaluation and code-fix verification.
+- Later: inference API and user interface.
 
-- Programming-language and framework detection
-- Error/stack-trace parsing
-- Root-cause analysis
-- Code explanation and correction
-- Debugging examples for C, C++, Python, Java, JavaScript and TypeScript
-- Dataset preprocessing and deduplication
-- Tokenizer experimentation
-- Transformer language-model training from scratch (small baseline)
-- Domain instruction tuning experiments
-- Evaluation on held-out examples
-- Later: screenshot/OCR input, repository analysis, retrieval, and deployment API
+## Technology stack
 
-## Development roadmap
-
-### Phase 1 — Environment
-- [ ] Set up Google Colab GPU runtime
-- [ ] Mount Google Drive
-- [ ] Create project directories
-- [ ] Verify PyTorch and GPU
-
-### Phase 2 — Data
-- [ ] Identify suitable, license-compatible datasets
-- [ ] Download and inspect dataset schemas
-- [ ] Normalize examples into a common format
-- [ ] Deduplicate and filter
-- [ ] Create train/validation/test splits
-- [ ] Save processed datasets to Google Drive
-
-### Phase 3 — Model
-- [ ] Train a tokenizer
-- [ ] Implement a small Transformer/GPT-style model
-- [ ] Train from random initialization
-- [ ] Save resumable checkpoints
-- [ ] Generate sample outputs
-
-### Phase 4 — Debugging specialization
-- [ ] Prepare instruction examples
-- [ ] Experiment with debugging-focused training
-- [ ] Build an error-analysis response format
-- [ ] Evaluate on unseen examples
-- [ ] Verify code fixes where practical
-
-### Phase 5 — Product
-- [ ] Build upload/paste interface
-- [ ] Add screenshot and log analysis
-- [ ] Add inference API
-- [ ] Deploy demo
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and model experiments |
+| PyTorch | Neural-network implementation and training |
+| Hugging Face Datasets | Dataset loading and processing |
+| Transformers | Model utilities and experiments |
+| Tokenizers | Tokenizer training and use |
+| Accelerate | Training support |
+| NumPy, pandas | Data preparation |
+| scikit-learn | Evaluation and data utilities |
+| Google Colab | GPU experimentation environment |
 
 ## Repository structure
 
-```
+```text
 DevMind-AI/
-├── README.md
-├── requirements.txt
-├── .gitignore
 ├── notebooks/
-│   ├── 01_environment_setup.ipynb
-│   └── 02_dataset_collection.ipynb
 ├── docs/
-│   ├── architecture.md
-│   └── training_plan.md
 ├── src/
 │   ├── data/
 │   ├── tokenizer/
@@ -94,50 +51,39 @@ DevMind-AI/
 │   ├── training/
 │   └── evaluation/
 ├── datasets/
-│   └── README.md
-└── evaluation/
-    └── benchmark.md
+├── evaluation/
+├── requirements.txt
+└── README.md
 ```
-
-Large datasets, checkpoints, and model weights should **not** be committed to Git. Store them in Google Drive or an appropriate model/dataset hosting service.
-
-## Initial technology stack
-
-- Python
-- PyTorch
-- Google Colab
-- Google Drive
-- Hugging Face Datasets
-- Hugging Face Tokenizers / Transformers
-- NumPy and pandas
-- GitHub
-
-## Responsible data use
-
-Before using any dataset, review its license, terms, provenance, and permitted use. Avoid collecting private, sensitive, credential-bearing, or proprietary data. Publicly accessible data is not automatically unrestricted for training.
 
 ## Getting started
 
-Open the notebooks in Google Colab:
+```bash
+git clone https://github.com/Srujan3208/DevMind-AI.git
+cd DevMind-AI
+python -m venv .venv
+# Activate the environment, then:
+pip install -r requirements.txt
+```
 
-1. `notebooks/01_environment_setup.ipynb`
-2. `notebooks/02_dataset_collection.ipynb`
+For GPU training, use a compatible PyTorch build and verify the available accelerator before starting experiments. Large datasets and model checkpoints should be stored outside Git.
 
-The notebooks are designed to be run sequentially. See [docs/training_plan.md](docs/training_plan.md) for the overall plan.
+## Current project status
 
-## Disclaimer
+This is an early-stage research project. The repository documents the intended pipeline; planned model training, screenshot analysis, retrieval and deployment must not be interpreted as completed capabilities.
 
-DevMind AI is an experimental research and educational project. Generated debugging suggestions may be incorrect. Code should be reviewed and tested before use.
+## Responsible data use
 
+Check dataset licences and terms before training. Do not collect private source code, secrets, credentials or proprietary logs without permission. Evaluate generated code fixes before use.
 
-## Portfolio
+## Future improvements
 
-Project overview, architecture notes and current implementation status: https://srujan-portfolio-dun.vercel.app/projects/devmind-ai/
+- Reproducible data pipeline and experiment tracking.
+- Baseline model and benchmark results.
+- Retrieval-augmented debugging examples.
+- Verified code execution tests.
+- Secure inference API and interface.
 
-Author: [Srujan](https://srujan-portfolio-dun.vercel.app/srujan/)
+## Author
 
-## Project page
-
-- **Portfolio overview:** https://srujan-portfolio-dun.vercel.app/projects/devmind-ai/
-
-There is no separately verified live application deployment listed for this repository yet. The portfolio page documents the project and its current research/development status.
+**Srujan** · [GitHub](https://github.com/Srujan3208)
